@@ -4,7 +4,7 @@ A modern full-stack application for Alzheimer's disease stage detection from MRI
 
 ## Architecture
 
-`
+```
 React Frontend (Vite + Tailwind CSS)
         |
         | HTTP / JSON
@@ -14,11 +14,11 @@ Flask API Backend (Modular)
 TensorFlow Frozen Graph (.pb)
         |
   Prediction Response
-`
+```
 
 ## Project Structure
 
-`
+```
 Code/
 ├── backend/                    # Flask API backend
 │   ├── app.py                  # Flask entry point
@@ -60,7 +60,7 @@ Code/
 ├── app.py                      # Original Flask app (deprecated)
 ├── templates/                  # Flask HTML templates (deprecated)
 └── static/                     # Old static assets (deprecated)
-`
+```
 
 ## Backend Setup
 
@@ -71,42 +71,42 @@ Code/
 ### Installation
 
 1. Navigate to the backend directory:
-   `ash
+   ```bash
    cd backend
-   `
+   ```
 
 2. Create a virtual environment:
-   `ash
+   ```bash
    python -m venv venv
-   `
+   ```
 
 3. Activate the virtual environment:
    - Windows:
-     `ash
-     venv\\Scripts\\activate
-     `
+     ```bash
+     venv\Scripts\activate
+     ```
    - Linux/Mac:
-     `ash
+     ```bash
      source venv/bin/activate
-     `
+     ```
 
 4. Install dependencies:
-   `ash
+   ```bash
    pip install -r requirements.txt
-   `
+   ```
 
 5. (Optional) Copy environment file:
-   `ash
+   ```bash
    copy .env.example .env
-   `
+   ```
 
 ### Running the Backend
 
-From the ackend/ directory:
+From the `backend/` directory:
 
-`ash
+```bash
 python app.py
-`
+```
 
 The API server starts at http://localhost:5000.
 
@@ -115,26 +115,26 @@ The API server starts at http://localhost:5000.
 #### POST /predict
 Upload an MRI scan for analysis.
 
-**Request:** Multipart form-data with ile field containing the image.
+**Request:** Multipart form-data with `file` field containing the image.
 
 **Response:**
-`json
+```json
 {
     "prediction": "Mild Demented",
     "confidence": 94.25,
     "description": "Stage description..."
 }
-`
+```
 
 #### GET /health
 Health check endpoint.
 
 **Response:**
-`json
+```json
 {
     "status": "healthy"
 }
-`
+```
 
 ## Frontend Setup
 
@@ -145,60 +145,60 @@ Health check endpoint.
 ### Installation
 
 1. Navigate to the frontend directory:
-   `ash
+   ```bash
    cd frontend
-   `
+   ```
 
 2. Install dependencies:
-   `ash
+   ```bash
    npm install
-   `
+   ```
 
 ### Running the Frontend
 
-From the rontend/ directory:
+From the `frontend/` directory:
 
-`ash
+```bash
 npm run dev
-`
+```
 
 The Vite dev server starts at http://localhost:5173.
 
 ### Building for Production
 
-`ash
+```bash
 npm run build
-`
+```
 
-Output will be in the rontend/dist/ directory.
+Output will be in the `frontend/dist/` directory.
 
 ## Running Both Applications
 
 ### Development Mode
 
 **Terminal 1 (Backend):**
-`ash
+```bash
 cd backend
 python app.py
-`
+```
 
 **Terminal 2 (Frontend):**
-`ash
+```bash
 cd frontend
 npm run dev
-`
+```
 
 Open http://localhost:5173 in your browser.
 
 ### Production Mode
 
 1. Build the frontend:
-   `ash
+   ```bash
    cd frontend
    npm run build
-   `
+   ```
 
-2. Serve the built files from the Flask backend (add static file serving to pp.py), or use Nginx/Apache as a reverse proxy.
+2. Serve the built files from the Flask backend (add static file serving to `app.py`), or use Nginx/Apache as a reverse proxy.
 
 ## API Endpoints Reference
 
@@ -229,46 +229,46 @@ Maximum file size: 16MB
 
 ### What Changed
 
-1. **Backend**: The Flask app was refactored from a single pp.py with template rendering to a modular API that returns JSON responses. The prediction logic is preserved exactly.
+1. **Backend**: The Flask app was refactored from a single `app.py` with template rendering to a modular API that returns JSON responses. The prediction logic is preserved exactly.
 
-2. **Frontend**: Flask HTML templates (	emplates/) and static assets (static/) are replaced by a React SPA built with Vite and Tailwind CSS.
+2. **Frontend**: Flask HTML templates (`templates/`) and static assets (`static/`) are replaced by a React SPA built with Vite and Tailwind CSS.
 
 ### Old vs New File Mapping
 
 | Old                        | New                              |
 |---------------------------|-----------------------------------|
-| pp.py (full app)       | ackend/app.py (entry point)    |
-| label_image.py          | ackend/inference/tf_inference.py (refactored) |
-| 	emplates/index1.html   | rontend/src/pages/Home.jsx     |
-| 	emplates/about.html    | rontend/src/pages/AboutAlzheimers.jsx |
-| 	emplates/model.html    | rontend/src/pages/AboutProject.jsx |
-| 	emplates/base.html     | rontend/src/components/layout/Navbar.jsx + Footer.jsx |
-| 	emplates/index.html    | rontend/src/pages/Detection.jsx|
-| No equivalent             | rontend/src/pages/Team.jsx     |
+| `app.py` (full app)       | `backend/app.py` (entry point)    |
+| `label_image.py`          | `backend/inference/tf_inference.py` (refactored) |
+| `templates/index1.html`   | `frontend/src/pages/Home.jsx`     |
+| `templates/about.html`    | `frontend/src/pages/AboutAlzheimers.jsx` |
+| `templates/model.html`    | `frontend/src/pages/AboutProject.jsx` |
+| `templates/base.html`     | `frontend/src/components/layout/Navbar.jsx + Footer.jsx` |
+| `templates/index.html`    | `frontend/src/pages/Detection.jsx`|
+| No equivalent             | `frontend/src/pages/Team.jsx`     |
 | jQuery + Bootstrap JS     | React + Tailwind CSS              |
 
 ### Preserved Files (UNCHANGED)
-- etrained_graph.pb - Frozen TensorFlow graph
-- etrained_labels.txt - Model labels
-- etrain.py - Original training script
-- dataset/ - Training data
-- images/ - Test images
+- `retrained_graph.pb` - Frozen TensorFlow graph
+- `retrained_labels.txt` - Model labels
+- `retrain.py` - Original training script
+- `dataset/` - Training data
+- `images/` - Test images
 
 ### Prediction Behavior
-- The same etrained_graph.pb model is used
+- The same `retrained_graph.pb` model is used
 - Preprocessing parameters (299x299, mean=128, std=128) are identical
-- The inference logic is preserved from label_image.py
+- The inference logic is preserved from `label_image.py`
 - **New**: Confidence score is now returned alongside the prediction
 
 ## Environment Variables
 
-Create a .env file in the ackend/ directory:
+Create a .env file in the `backend/` directory:
 
-`env
+```env
 FLASK_ENV=development
 FLASK_APP=app.py
 FLASK_DEBUG=1
-`
+```
 
 ## Troubleshooting
 
@@ -276,15 +276,15 @@ FLASK_DEBUG=1
 This project requires TensorFlow 1.15 which supports Python ≤ 3.7. If using a newer Python version, consider using:
 - A Python 3.7 virtual environment
 - Docker container with TensorFlow 1.15
-- The 	ensorflow==1.15.0 CPU-only package
+- The `tensorflow==1.15.0` CPU-only package
 
 ### CORS Issues
 The Flask backend has CORS enabled. If you encounter CORS errors, ensure:
 1. The backend is running on port 5000
-2. The frontend proxy setting in ite.config.js is correct
+2. The frontend proxy setting in `vite.config.js` is correct
 
 ### File Upload Errors
-- Check that the ackend/uploads/ directory exists
+- Check that the `backend/uploads/` directory exists
 - Ensure the uploaded file is within the 16MB size limit
 - Verify the file format is one of: PNG, JPG, JPEG, BMP, GIF
 
